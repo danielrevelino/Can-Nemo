@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Can Nemo · Agnes & Lorenzo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ─── TOKENS ─────────────────────────────────────────────── */
+  :root {
+    --paper:   #FAFAF7;
+    --chalk:   #F2F1ED;
+    --fog:     #D6D2C8;
+    --mist:    #A8A096;
+    --stone:   #6E6A60;
+    --ash:     #3A3934;
+    --ink:     #0E0E0E;
+    --forest:  #1E3323;
+
+    --serif:   "Cormorant Garamond", Georgia, serif;
+    --sans:    "DM Sans", Helvetica, Arial, sans-serif;
+    --mono:    "JetBrains Mono", monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #e9e7e2;
+    font-family: var(--sans);
+    color: var(--ink);
+    padding: 48px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: center;
+  }
+
+  /* ─── SLIDE FRAME ─────────────────────────────────────────── */
+  .slide {
+    width: 760px;
+    min-height: 950px;
+    position: relative;
+    overflow: hidden;
+    /* ✏️  Change background per slide below */
+  }
+
+  /* ─── SHARED UTILITIES ────────────────────────────────────── */
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+  .eyebrow--light { color: rgba(255,255,255,.55); }
+
+  .serif-display {
+    font-family: var(--serif);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -.015em;
+  }
+  em { font-style: italic; }
+
+  hr.rule {
+    border: none;
+    border-top: 1px solid var(--fog);
+    width: 100%;
+  }
+  hr.rule--ink  { border-color: var(--ink); }
+  hr.rule--white { border-color: rgba(255,255,255,.18); }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 12px 24px;
+    align-items: baseline;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--fog);
+  }
+  .stat-row__num {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 42px;
+    line-height: 1;
+    letter-spacing: -.02em;
+  }
+  .stat-row__label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+
+  .spec-row {
+    display: grid;
+    grid-template-columns: 40px 180px 1fr;
+    gap: 0 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--fog);
+    align-items: center;
+  }
+  .spec-row__num  { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; color: var(--mist); }
+  .spec-row__name { font-family: var(--serif); font-size: 22px; font-weight: 400; }
+  .spec-row__desc { font-family: var(--sans); font-size: 13px; color: var(--stone); }
+
+  .place-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--fog);
+  }
+  .place-row__name { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+  .place-row__body { font-size: 13px; line-height: 1.65; color: var(--ash); }
+
+  /* ─── CORNER LABELS ───────────────────────────────────────── */
+  .corner {
+    position: absolute;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+  }
+  .corner--tl { top: 32px; left: 40px; }
+  .corner--tr { top: 32px; right: 40px; }
+  .corner--bl { bottom: 32px; left: 40px; }
+  .corner--br { bottom: 32px; right: 40px; }
+
+  /* ─── PHOTO PLACEHOLDER ───────────────────────────────────── */
+  /*
+    Replace .photo-placeholder with a real <img> tag:
+      <img src="your-image.jpg" style="width:100%;height:100%;object-fit:cover;" alt="…">
+  */
+  .photo-placeholder {
+    width: 100%;
+    background: var(--fog);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo-placeholder span {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+
+  /* ─── DIVIDER LINE ────────────────────────────────────────── */
+  .divider-line {
+    height: 1px;
+    background: var(--ink);
+    margin: 0 auto;
+  }
+
+  /* slide label used in editor view */
+  .slide-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 01 · COVER
+     ✏️  Replace photo-placeholder with full-bleed <img>
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide-label">01 / 10 · Cover</div>
+<div class="slide" style="background:var(--ink);">
+
+  <!-- ✏️ BACKGROUND PHOTO — swap src, keep style -->
+  <div class="photo-placeholder" style="position:absolute;inset:0;height:100%;">
+    <span>Cover photo · Can Nemo aerial</span>
+    <!-- REPLACE WITH:
+    <img src="can-nemo-01-cover.jpg" style="width:100%;height:100%;object-fit:cover;opacity:.7;" alt="Can Nemo aerial view">
+    -->
+  </div>
+
+  <!-- Overlay content -->
+  <div style="position:relative;z-index:2;height:100%;min-height:950px;padding:32px 40px;display:flex;flex-direction:column;justify-content:space-between;">
+
+    <!-- Top bar -->
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <span class="eyebrow eyebrow--light">Agnes &amp; Lorenzo</span>
+      <!-- ✏️ Season/year label -->
+      <span class="eyebrow eyebrow--light">Summer · 2026</span>
+    </div>
+
+    <!-- Centre title -->
+    <div style="text-align:center;">
+      <!-- ✏️ Location eyebrow -->
+      <div class="eyebrow eyebrow--light" style="margin-bottom:16px;letter-spacing:.32em;">Cap Martinet · Ibiza</div>
+
+      <!-- ✏️ Property name -->
+      <div style="font-family:var(--serif);font-weight:300;font-size:80px;line-height:1;color:#fff;letter-spacing:-.02em;">
+        Can <em>Nemo</em>
+      </div>
+
+      <div style="width:32px;height:1px;background:rgba(255,255,255,.4);margin:20px auto;"></div>
+
+      <!-- ✏️ Tagline -->
+      <div class="eyebrow eyebrow--light" style="letter-spacing:.32em;">Architect-Designed · Sea to Formentera</div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+      <!-- ✏️ Key stats -->
+      <span class="eyebrow eyebrow--light">15,000 sqm · Sleeps 14</span>
+      <span class="eyebrow eyebrow--light">Swipe →</span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 02 · AT A GLANCE
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide-label">02 / 10 · At a Glance</div>
+<div class="slide" style="background:var(--chalk);padding:40px;">
+
+  <div class="corner corner--tl eyebrow" style="color:var(--mist);">Can Nemo · No. 02</div>
+  <div class="corner corner--tr eyebrow" style="color:var(--mist);">02 / 10</div>
+
+  <div style="padding-top:72px;">
+
+    <!-- ✏️ Headline -->
+    <div class="serif-display" style="font-size:56px;margin-bottom:40px;color:var(--ink);">
+      An architect-designed<br>
+      estate above Ibiza Town —<br>
+      <em>open to the sea</em><br>
+      on three sides.
+    </div>
+
+    <hr class="rule">
+
+    <!-- ✏️ Stats — edit num + label pairs below -->
+    <div class="stat-row">
+      <div class="stat-row__num">15,000</div>
+      <div class="stat-row__label">sqm of grounds &amp; gardens</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-row__num">16 m</div>
+      <div class="stat-row__label">Heated saltwater pool, south-facing</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-row__num">3</div>
+      <div class="stat-row__label">Sea-view terraces across the estate</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-row__num">Sleeps 14</div>
+      <div class="stat-row__label">Seven en-suite bedrooms</div>
+    </div>
+
+  </div>
+
+  <div class="corner corner--bl eyebrow" style="color:var(--mist);">Cap Martinet · Ibiza</div>
+  <div class="corner corner--br eyebrow" style="color:var(--mist);">Ref · AL—Nemo</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 03 · THE HOUSE
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide-label">03 / 10 · The House</div>
+<div class="slide" style="background:var(--chalk);padding:40px;">
+
+  <div class="corner corner--tl eyebrow" style="color:var(--mist);">The House</div>
+  <div class="corner corner--tr eyebrow" style="color:var(--mist);">03 / 10</div>
+
+  <div style="padding-top:72px;">
+
+    <!-- ✏️ Replace with property exterior photo -->
+    <div class="photo-placeholder" style="height:440px;margin-bottom:28px;">
+      <span>House exterior photo</span>
+      <!-- REPLACE WITH:
+      <img src="can-nemo-03-house.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Can Nemo exterior">
+      -->
+    </div>
+
+    <!-- ✏️ Caption headline -->
+    <div class="serif-display" style="font-size:30px;color:var(--ink);margin-bottom:12px;">
+      Architect-designed, <em>terraced into the hillside</em> — open<br>
+      to the sea on three sides.
+    </div>
+
+  </div>
+
+  <div class="corner corner--bl eyebrow" style="color:var(--mist);">Fig. 01 · Main House</div>
+  <div class="corner corner--br eyebrow" style="color:var(--mist);">Cap Martinet</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 04 · PULL QUOTE
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide-label">04 / 10 · Pull Quote</div>
+<div class="slide" style="background:var(--chalk);display:flex;flex-direction:column;justify-content:space-between;padding:40px;">
+
+  <div class="corner corner--tl eyebrow" style="color:var(--mist);">Agnes &amp; Lorenzo · Field Notes</div>
+
+  <!-- Quote block — centred -->
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 48px;">
+
+    <!-- ✏️ Opening mark -->
+    <div style="font-family:var(--serif);font-size:72px;line-height:.6;color:var(--ink);margin-bottom:40px;">"</div>
+
+    <!-- ✏️ Quote text -->
+    <div class="serif-display" style="font-size:40px;color:var(--ink);line-height:1.25;">
+      The kind of house<br>
+      where <em>the light changes<br>
+      every hour</em> —<br>
+      and you stop<br>
+      counting them.
+    </div>
+
+    <!-- Rule + attribution -->
+    <div style="width:40px;height:1px;background:var(--ink);margin:36px auto 16px;"></div>
+
+    <!-- ✏️ Attribution -->
+    <div class="eyebrow" style="letter-spacing:.28em;">Can Nemo · Cap Martinet</div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 05 · THE POOL
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide-label">05 / 10 · The Pool</div>
+<div class="slide" style="background:var(--ink);">
+
+  <!-- ✏️ Pool photo — full bleed -->
+  <div class="photo-placeholder" style="position:absolute;inset:0;height:100%;">
+    <span>Pool photo</span>
+    <!-- REPLACE WITH:
+    <img src="can-nemo-05-pool.jpg" style="width:100%;height:100%;object-fit:cover;opacity:.8;" alt="Can Nemo pool">
+    -->
+  </div>
+
+  <div style="position:relative;z-index:2;height:100%;min-height:950px;padding:32px 40px;display:flex;flex-direction:column;justify-content:space-between;">
+
+    <div style="display:flex;justify-content:space-between;">
+      <span class="eyebrow eyebrow--light">The Pool</span>
+      <span class="eyebrow eyebrow--light">05 / 10</span>
+    </div>
+
+    <div>
+      <!-- ✏️ Pool spec tag -->
+      <div class="eyebrow eyebrow--light" style="margin-bottom:12px;letter-spacing:.28em;">16 m · Heated · Saltwater</div>
+
+      <!-- ✏️ Headline -->
+      <div class="serif-display" style="font-size:52px;color:#fff;line-height:1.1;">
+        Sun in the morning,<br>
+        <em>shade by four.</em>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;">
+      <span class="eyebrow eyebrow--light">Fig. 02 · Terrace</span>
+      <span class="eyebrow eyebrow--light">South-Facing</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 06 · INSIDE
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide-label">06 / 10 · Inside</div>
+<div class="slide" style="background:var(--chalk);padding:40px;">
+
+  <div class="corner corner--tl eyebrow" style="color:var(--mist);">Inside</div>
+  <div class="corner corner--tr eyebrow" style="color:var(--mist);">06 / 10</div>
+
+  <div style="padding-top:72px;">
+
+    <!-- ✏️ Interior photo -->
+    <div class="photo-placeholder" style="height:400px;margin-bottom:28px;">
+      <span>Interior photo</span>
+      <!-- REPLACE WITH:
+      <img src="can-nemo-06-inside.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Interior">
+      -->
+    </div>
+
+    <!-- ✏️ Headline -->
+    <div class="serif-display" style="font-size:34px;color:var(--ink);margin-bottom:20px;">
+      Seven en-suite bedrooms.<br>
+      Open kitchen, formal dining,<br>
+      <em>a long low living room.</em>
+    </div>
+
+    <hr class="rule">
+
+    <!-- ✏️ Amenities strip — edit items below -->
+    <div style="display:flex;gap:28px;padding-top:16px;font-family:var(--sans);font-size:13px;color:var(--stone);flex-wrap:wrap;">
+      <span>Cinema room</span>
+      <span style="color:var(--fog);">·</span>
+      <span>Gym</span>
+      <span style="color:var(--fog);">·</span>
+      <span>Spa &amp; sauna</span>
+      <span style="color:var(--fog);">·</span>
+      <span>Wine cellar</span>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 07 · GROUNDS & GARDENS
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide-label">07 / 10 · Grounds &amp; Gardens</div>
+<div class="slide" style="background:var(--ink);">
+
+  <!-- ✏️ Grounds photo — full bleed -->
+  <div class="photo-placeholder" style="position:absolute;inset:0;height:100%;">
+    <span>Grounds photo</span>
+    <!-- REPLACE WITH:
+    <img src="can-nemo-07-grounds.jpg" style="width:100%;height:100%;object-fit:cover;opacity:.75;" alt="Grounds">
+    -->
+  </div>
+
+  <div style="position:relative;z-index:2;height:100%;min-height:950px;padding:32px 40px;display:flex;flex-direction:column;justify-content:space-between;">
+
+    <div style="display:flex;justify-content:space-between;">
+      <span class="eyebrow eyebrow--light">Grounds &amp; Gardens</span>
+      <span class="eyebrow eyebrow--light">07 / 10</span>
+    </div>
+
+    <!-- ✏️ Caption -->
+    <div class="serif-display" style="font-size:52px;color:#fff;line-height:1.1;">
+      Formal gardens,<br>
+      an olive grove,<br>
+      <em>a path down to the bay.</em>
+    </div>
+
+    <div></div><!-- spacer -->
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 08 · THE INTERIORS
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide-label">08 / 10 · The Interiors</div>
+<div class="slide" style="background:var(--chalk);padding:40px;">
+
+  <div class="corner corner--tl eyebrow" style="color:var(--mist);">The Interiors</div>
+  <div class="corner corner--tr eyebrow" style="color:var(--mist);">08 / 10</div>
+
+  <div style="padding-top:72px;">
+
+    <!-- ✏️ Headline -->
+    <div class="serif-display" style="font-size:48px;color:var(--ink);margin-bottom:40px;">
+      Every room faces<br>
+      the sea. <em>Every window<br>
+      frames something<br>
+      worth staying for.</em>
+    </div>
+
+    <hr class="rule" style="margin-bottom:0;">
+
+    <!-- ✏️ Room list — edit rows below -->
+    <div class="spec-row">
+      <div class="spec-row__num">01</div>
+      <div class="spec-row__name">Main living room</div>
+      <div class="spec-row__desc">floor-to-ceiling glazing, sea ahead</div>
+    </div>
+    <div class="spec-row">
+      <div class="spec-row__num">02</div>
+      <div class="spec-row__name">Master suite</div>
+      <div class="spec-row__desc">private terrace, Es Vedrà at dusk</div>
+    </div>
+    <div class="spec-row">
+      <div class="spec-row__num">03</div>
+      <div class="spec-row__name">Open kitchen</div>
+      <div class="spec-row__desc">island, valley view, formal dining adjacent</div>
+    </div>
+    <div class="spec-row">
+      <div class="spec-row__num">04</div>
+      <div class="spec-row__name">Cinema &amp; spa</div>
+      <div class="spec-row__desc">lower level, sauna, gym</div>
+    </div>
+    <div class="spec-row">
+      <div class="spec-row__num">05</div>
+      <div class="spec-row__name">Wine cellar</div>
+      <div class="spec-row__desc">climate-controlled, original stonework</div>
+    </div>
+
+  </div>
+
+  <div class="corner corner--bl eyebrow" style="color:var(--mist);">Can Nemo</div>
+  <div class="corner corner--br eyebrow" style="color:var(--mist);">Cap Martinet · Ibiza</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 09 · THE VIEW
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide-label">09 / 10 · The View</div>
+<div class="slide" style="background:var(--ink);">
+
+  <!-- ✏️ View photo — full bleed -->
+  <div class="photo-placeholder" style="position:absolute;inset:0;height:100%;">
+    <span>View photo</span>
+    <!-- REPLACE WITH:
+    <img src="can-nemo-09-view.jpg" style="width:100%;height:100%;object-fit:cover;opacity:.85;" alt="View to Formentera">
+    -->
+  </div>
+
+  <div style="position:relative;z-index:2;height:100%;min-height:950px;padding:32px 40px;display:flex;flex-direction:column;justify-content:space-between;">
+
+    <div style="display:flex;justify-content:space-between;">
+      <span class="eyebrow eyebrow--light">The View</span>
+      <span class="eyebrow eyebrow--light">09 / 10</span>
+    </div>
+
+    <div>
+      <!-- ✏️ View direction tag -->
+      <div class="eyebrow eyebrow--light" style="margin-bottom:12px;letter-spacing:.28em;">South · Es Vedrà · Formentera</div>
+
+      <!-- ✏️ Caption -->
+      <div class="serif-display" style="font-size:48px;color:#fff;line-height:1.1;">
+        The Mediterranean<br>
+        from the terrace.<br>
+        <em>Formentera at noon,<br>
+        Es Vedrà by four.</em>
+      </div>
+    </div>
+
+    <div></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 10 · ENQUIRE
+     ══════════════════════════════════════════════════════════ -->
+<div class="slide-label">10 / 10 · Enquire</div>
+<div class="slide" style="background:var(--ink);padding:40px;display:flex;flex-direction:column;justify-content:space-between;">
+
+  <div style="display:flex;justify-content:space-between;">
+    <span class="eyebrow eyebrow--light">Agnes &amp; Lorenzo</span>
+    <span class="eyebrow eyebrow--light">10 / 10</span>
+  </div>
+
+  <!-- Main call to action -->
+  <div style="padding:0 0 20px;">
+
+    <!-- ✏️ Season tag -->
+    <div class="eyebrow eyebrow--light" style="margin-bottom:20px;letter-spacing:.3em;">Summer 2026 · Limited Availability</div>
+
+    <!-- ✏️ CTA headline -->
+    <div class="serif-display" style="font-size:64px;color:#fff;line-height:1.05;margin-bottom:28px;">
+      Spend a week<br>
+      at <em>Can Nemo.</em>
+    </div>
+
+    <!-- ✏️ Subtext -->
+    <p style="font-family:var(--sans);font-size:16px;line-height:1.65;color:rgba(255,255,255,.7);max-width:480px;">
+      Enquire via the link in our bio, or send us a DM — we'll come
+      back with availability, a full property film, and everything
+      you need to make it yours for a week.
+    </p>
+  </div>
+
+  <!-- Bottom contact block -->
+  <div>
+    <hr class="rule rule--white" style="margin-bottom:24px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+
+      <!-- ✏️ Contact left -->
+      <div>
+        <div class="eyebrow eyebrow--light" style="margin-bottom:8px;">Direct</div>
+        <div style="font-family:var(--serif);font-size:26px;font-weight:300;color:#fff;">@agnesandlorenzo</div>
+      </div>
+
+      <!-- ✏️ Contact right -->
+      <div>
+        <div class="eyebrow eyebrow--light" style="margin-bottom:8px;">Web</div>
+        <div style="font-family:var(--serif);font-size:26px;font-weight:300;color:#fff;">agnesandlorenzo.com</div>
+      </div>
+
+    </div>
+
+    <div class="eyebrow eyebrow--light" style="margin-top:32px;text-align:center;letter-spacing:.3em;">
+      Architecture-Led · Ibiza &amp; The Balearics
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
